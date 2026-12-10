@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADrone — DAVID Radu</title>
+<meta name="claude:search" content="Carte de vizită digitală RADrone. Logo-ul animat R-aripă-DRONE apare pe fond închis, urmat de numele și funcția persoanei. Pagină simplă, centrată, pentru telefon, deschisă dintr-un cod QR de pe cartea de vizită tipărită.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobru, tehnic, aviatic
+   IDEA: cartea de vizită tipărită, prinsă în viață pe ecran
+   PICTURE: logo-ul R▲DRONE care se construiește
+   COLOUR and TYPE: negru cald, alb, portocaliu delta; Rajdhani
+   LAYOUT: un singur ecran centrat, bandă portocalie jos */
+:root{color-scheme:dark;--bg:#1C1917;--ink:#FFFFFF;--soft:#D6D3D1;--acc:#F97316;--acc2:#EA580C}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Rajdhani',system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,6vh,48px);padding:48px max(6vw,20px) 72px;text-align:center;position:relative}
+.word{font-weight:700;font-size:clamp(54px,17vw,120px);letter-spacing:.03em;line-height:1;white-space:nowrap}
+.word svg{display:inline-block;vertical-align:baseline;width:.72em;height:.69em;margin:0 .03em 0 .01em}
+.m{transform-origin:50% 70%;animation:m 6s cubic-bezier(.2,.8,.2,1) infinite}
+.l,.r{display:inline-block;animation:l 6s cubic-bezier(.2,.8,.2,1) infinite}
+.r{animation-name:r}
+@keyframes m{0%{opacity:0;transform:translateY(14px) scale(.6)}12%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px) scale(.9)}}
+@keyframes l{0%,16%{opacity:0;transform:translateX(100%);clip-path:inset(0 100% 0 0)}36%,78%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}90%,100%{opacity:0;transform:translateX(100%);clip-path:inset(0 100% 0 0)}}
+@keyframes r{0%,18%{opacity:0;transform:translateX(-100%);clip-path:inset(0 0 0 100%)}40%,78%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}90%,100%{opacity:0;transform:translateX(-100%);clip-path:inset(0 0 0 100%)}}
+.who{display:flex;flex-direction:column;align-items:center;gap:6px;animation:in 1.2s .9s both cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{margin:0;font-size:clamp(34px,8vw,52px);font-weight:700;line-height:1.05;text-wrap:balance}
+.role{margin:0;font-size:clamp(18px,4.6vw,24px);font-weight:500;color:var(--soft);text-wrap:balance}
+.rule{width:64px;height:4px;background:var(--acc2);margin-top:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;height:12px;background:var(--acc2)}
+</style>
+<main class="wrap">
+<div class="word" role="img" aria-label="RADRONE"><span class="l" aria-hidden="true">R</span><svg class="m" viewBox="14 12 92 88" aria-hidden="true"><path d="M60 12 L85.875 61.5 L34.125 61.5 Z M31.511 66.5 L88.489 66.5 L106 100 L60 80 L14 100 Z" fill="#F97316"/></svg><span class="r" aria-hidden="true">DRONE</span></div>
+<div class="who">
+<h1>DAVID Radu</h1>
+<p class="role">Head of Aviation and Marine Department</p>
+<div class="rule" aria-hidden="true"></div>
+</div>
+</main>
+<div class="bar" aria-hidden="true"></div>
+</body>
+</html>
