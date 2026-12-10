@@ -4,48 +4,123 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RADrone — DAVID Radu</title>
-<meta name="claude:search" content="Carte de vizită digitală RADrone. Logo-ul animat R-aripă-DRONE apare pe fond închis, urmat de numele și funcția persoanei. Pagină simplă, centrată, pentru telefon, deschisă dintr-un cod QR de pe cartea de vizită tipărită.">
+<meta name="claude:search" content="Carte de vizită digitală RADrone, deschisă ca un cadou. După apăsarea butonului Deschide, aripa delta portocalie apare mare în centru, urcă, se micșorează și devine litera A din RADRONE, apoi apar numele și funcția. Pagină simplă pe fond închis, pentru telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sobru, tehnic, aviatic
-   IDEA: cartea de vizită tipărită, prinsă în viață pe ecran
-   PICTURE: logo-ul R▲DRONE care se construiește
+/* VOICE: sobru, tehnic, aviatic — un mic moment de dezvăluire
+   IDEA: cartea de vizită desfăcută ca un cadou
+   PICTURE: aripa delta care devine A-ul din RADRONE
    COLOUR and TYPE: negru cald, alb, portocaliu delta; Rajdhani
    LAYOUT: un singur ecran centrat, bandă portocalie jos */
 :root{color-scheme:dark;--bg:#1C1917;--ink:#FFFFFF;--soft:#D6D3D1;--acc:#F97316;--acc2:#EA580C}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Rajdhani',system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Rajdhani',system-ui,sans-serif;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,6vh,48px);padding:48px max(6vw,20px) 72px;text-align:center;position:relative}
+.gift{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;z-index:5;transition:opacity .5s ease}
+.gift.off{opacity:0;pointer-events:none}
+.gift svg{width:56px;height:54px;opacity:.9;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.open{font:600 20px/1 'Rajdhani',sans-serif;letter-spacing:.12em;color:var(--ink);background:transparent;border:2px solid var(--acc);border-radius:999px;padding:16px 40px;min-height:52px;cursor:pointer;transition:background .2s,color .2s}
+.open:hover,.open:focus-visible{background:var(--acc);color:#1C1917;outline:none}
+.open:focus-visible{box-shadow:0 0 0 4px rgba(249,115,22,.35)}
+.wrap{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,6vh,48px);padding:48px max(6vw,20px) 72px;text-align:center}
 .word{font-weight:700;font-size:clamp(54px,17vw,120px);letter-spacing:.03em;line-height:1;white-space:nowrap}
-.word svg{display:inline-block;vertical-align:baseline;width:.72em;height:.69em;margin:0 .03em 0 .01em}
-.m{transform-origin:50% 70%;animation:m 6s cubic-bezier(.2,.8,.2,1) infinite}
-.l,.r{display:inline-block;animation:l 6s cubic-bezier(.2,.8,.2,1) infinite}
-.r{animation-name:r}
-@keyframes m{0%{opacity:0;transform:translateY(14px) scale(.6)}12%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px) scale(.9)}}
-@keyframes l{0%,16%{opacity:0;transform:translateX(100%);clip-path:inset(0 100% 0 0)}36%,78%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}90%,100%{opacity:0;transform:translateX(100%);clip-path:inset(0 100% 0 0)}}
-@keyframes r{0%,18%{opacity:0;transform:translateX(-100%);clip-path:inset(0 0 0 100%)}40%,78%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}90%,100%{opacity:0;transform:translateX(-100%);clip-path:inset(0 0 0 100%)}}
-.who{display:flex;flex-direction:column;align-items:center;gap:6px;animation:in 1.2s .9s both cubic-bezier(.2,.8,.2,1)}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.word .slot{display:inline-block;vertical-align:baseline;width:.72em;height:.69em;margin:0 .03em 0 .01em;opacity:0}
+.word.done .slot{opacity:1}
+.l,.r{display:inline-block;opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),clip-path 1s cubic-bezier(.2,.8,.2,1),opacity 1s ease}
+.l{transform:translateX(100%);clip-path:inset(0 100% 0 0)}
+.r{transform:translateX(-100%);clip-path:inset(0 0 0 100%);transition-delay:.08s}
+.word.done .l,.word.done .r{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+.who{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(60px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.who.done{opacity:1;transform:none}
 h1{margin:0;font-size:clamp(34px,8vw,52px);font-weight:700;line-height:1.05;text-wrap:balance}
 .role{margin:0;font-size:clamp(18px,4.6vw,24px);font-weight:500;color:var(--soft);text-wrap:balance}
 .rule{width:64px;height:4px;background:var(--acc2);margin-top:14px}
+.hero{position:fixed;left:0;top:0;z-index:4;opacity:0;transform-origin:50% 50%;pointer-events:none;will-change:transform,opacity}
+.again{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);font:500 15px/1 'Rajdhani',sans-serif;letter-spacing:.06em;color:var(--soft);background:none;border:0;padding:14px 18px;min-height:44px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+.again.on{opacity:.75;pointer-events:auto}.again:hover,.again:focus-visible{opacity:1;color:var(--ink)}
 .bar{position:fixed;left:0;right:0;bottom:0;height:12px;background:var(--acc2)}
 </style>
-<main class="wrap">
-<div class="word" role="img" aria-label="RADRONE"><span class="l" aria-hidden="true">R</span><svg class="m" viewBox="14 12 92 88" aria-hidden="true"><path d="M60 12 L85.875 61.5 L34.125 61.5 Z M31.511 66.5 L88.489 66.5 L106 100 L60 80 L14 100 Z" fill="#F97316"/></svg><span class="r" aria-hidden="true">DRONE</span></div>
-<div class="who">
+<div class="gift" id="gift">
+<svg viewBox="14 12 92 88" aria-hidden="true"><path d="M60 12 L85.875 61.5 L34.125 61.5 Z M31.511 66.5 L88.489 66.5 L106 100 L60 80 L14 100 Z" fill="#F97316"/></svg>
+<button class="open" id="open" type="button">DESCHIDE</button>
+</div>
+<main class="wrap" aria-live="polite">
+<div class="word" id="word" role="img" aria-label="RADRONE"><span class="l" aria-hidden="true">R</span><svg class="slot" id="slot" viewBox="14 12 92 88" aria-hidden="true"><path d="M60 12 L85.875 61.5 L34.125 61.5 Z M31.511 66.5 L88.489 66.5 L106 100 L60 80 L14 100 Z" fill="#F97316"/></svg><span class="r" aria-hidden="true">DRONE</span></div>
+<div class="who" id="who">
 <h1>DAVID Radu</h1>
 <p class="role">Head of Aviation and Marine Department</p>
 <div class="rule" aria-hidden="true"></div>
 </div>
 </main>
+<svg class="hero" id="hero" viewBox="14 12 92 88" aria-hidden="true"><path d="M60 12 L85.875 61.5 L34.125 61.5 Z M31.511 66.5 L88.489 66.5 L106 100 L60 80 L14 100 Z" fill="#F97316"/></svg>
+<button class="again" id="again" type="button">Rulează din nou</button>
 <div class="bar" aria-hidden="true"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const gift=$('gift'),word=$('word'),slot=$('slot'),who=$('who'),hero=$('hero'),again=$('again');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let running=false;
+
+function place(){
+  const r=slot.getBoundingClientRect();
+  hero.style.width=r.width+'px';hero.style.height=r.height+'px';
+  hero.style.left=r.left+'px';hero.style.top=r.top+'px';
+  return r;
+}
+function go(tx,ty,s,ms,ease){
+  hero.style.transition=`transform ${ms}ms ${ease||'cubic-bezier(.65,0,.35,1)'}, opacity ${Math.min(ms,700)}ms ease`;
+  hero.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+}
+function reset(){
+  word.classList.remove('done');who.classList.remove('done');again.classList.remove('on');
+  hero.style.transition='none';hero.style.opacity='0';
+}
+function finish(){word.classList.add('done');who.classList.add('done');hero.style.opacity='0';}
+
+async function play(){
+  if(running)return;running=true;
+  reset();
+  try{await document.fonts.ready}catch(e){}
+  if(reduce){finish();again.classList.add('on');running=false;return}
+  const r=place();
+  const vw=innerWidth,vh=innerHeight;
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const big=Math.min(vw*.46,vh*.36)/r.width;
+  const dxC=vw/2-cx;
+  // 1 · aripa mare în mijlocul ecranului
+  go(dxC,vh/2-cy+18,big*.7,0);
+  hero.getBoundingClientRect();
+  hero.style.opacity='1';go(dxC,vh/2-cy,big,900,'cubic-bezier(.2,.8,.2,1)');
+  await wait(1500);
+  // 2 · urcă pe mijloc și se micșorează
+  go(dxC,0,1,1000);
+  await wait(1050);
+  // 3 · se mută în stânga, în locul lui A
+  go(0,0,1,650);
+  await wait(680);
+  slot.style.opacity='1';hero.style.transition='none';hero.style.opacity='0';
+  word.classList.add('done');
+  // 4 · numele și funcția urcă de jos
+  await wait(900);
+  who.classList.add('done');
+  await wait(1300);
+  slot.style.opacity='';
+  again.classList.add('on');running=false;
+}
+
+$('open').addEventListener('click',()=>{gift.classList.add('off');play()});
+again.addEventListener('click',play);
+addEventListener('resize',()=>{if(!running)hero.style.opacity='0'});
+}
+</script>
 </body>
 </html>
